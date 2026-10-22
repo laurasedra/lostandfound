@@ -11,7 +11,7 @@ I set this up with Flask so we can code with python.
     1. download Github Desktop and login
     2. top right corner -> open lostandfound repo
     3. in main screen look at "open the repository in your external editor" 
-        3a. select your editor in settings if this is your first time using this
+       --> select your editor in settings if this is your first time using this
     4. Click on "Open in [your preferred editor]" (mine is VSCode)
        
 
