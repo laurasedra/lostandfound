@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Board</title>
+    <link rel="stylesheet" href="/static/stylesheet.css">
+</head>
+<body>
+     <header class="site-header">
+        <a class="brand" href="#top" aria-label="SUNY Old Westbury Campus Lost and Found home">
+            <picture class="brand-mark">
+                <source media="(max-width: 700px)" srcset="/static/assets/ow-mark-mobile.jpg">
+                <img src="/static/assets/ow-logo.jpg" alt="">
+            </picture>
+            <span class="brand-copy">
+                <span class="brand-name">SUNY Old Westbury</span>
+                <span class="brand-subtitle">Campus lost & found</span>
+            </span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Main navigation">
+            <a href="#board">Browse items</a>
+            <a class="nav-guidance" href="#how-it-works">How it works</a>
+            <a class="button button-primary nav-report" href="#board">
+                <img src="/static/assets/plus.svg" alt="">
+                Report an item
+            </a>
+        </nav>
+
+        <details class="mobile-menu">
+            <summary aria-label="Open navigation menu">
+                <img src="/static/assets/menu.svg" alt="">
+            </summary>
+            <nav aria-label="Mobile navigation">
+                <a href="#board">Browse items</a>
+                <a href="#how-it-works">How it works</a>
+                <a href="#board">Report an item</a>
+            </nav>
+        </details>
+    </header>
+    
+    <section class="board" id="board" aria-labelledby="board-title">
+        <div class="section-heading">
+            <p class="eyebrow">The campus board</p>
+            <h2 id="board-title">Your next place to look.</h2>
+            <p>Search the board before you retrace your steps.</p>
+        </div>
+
+        <form class="search-controls" role="search" action="#board">
+            <label class="search-box">
+                <img src="/static/assets/search.svg" alt="">
+                <input type="search" name="q" placeholder="Try “headphones”, “green bottle” or a keyword" aria-label="Search campus listings">
+                <button class="button button-primary search-button" type="submit">Search</button>
+            </label>
+            <label class="location-filter">
+                <span class="visually-hidden">Filter by campus location</span>
+                <select name="location">
+                    <option>All campus locations</option>
+                    <option>Campus Center</option>
+                    <option>Library</option>
+                    <option>New Academic Building</option>
+                    <option>Recreation Center</option>
+                </select>
+                <img src="/static/assets/chevron-down.svg" alt="">
+            </label>
+        </form>
+
+        <div class="category-filters" aria-label="Filter by category">
+            <button class="category-chip is-selected" type="button" aria-pressed="true">All categories</button>
+            <button class="category-chip" type="button" aria-pressed="false">Electronics</button>
+            <button class="category-chip" type="button" aria-pressed="false">Keys &amp; IDs</button>
+            <button class="category-chip" type="button" aria-pressed="false">Bottles &amp; bags</button>
+            <button class="category-chip" type="button" aria-pressed="false">Clothing</button>
+            <button class="category-chip" type="button" aria-pressed="false">Other</button>
+        </div>
+
+        <div class="listings">
+            <div class="results-toolbar">
+                <div class="status-tabs" aria-label="Filter listings by status">
+                    <button class="status-tab is-active" type="button" aria-pressed="true">All items</button>
+                    <button class="status-tab" type="button" aria-pressed="false">Found</button>
+                    <button class="status-tab" type="button" aria-pressed="false">Lost</button>
+                </div>
+                <label class="sort-filter">
+                    <span class="visually-hidden">Sort listings</span>
+                    <select name="sort">
+                        <option>Newest</option>
+                        <option>Oldest</option>
+                    </select>
+                    <img src="/static/assets/arrow-down.svg" alt="">
+                </label>
+            </div>
+
+            <p class="example-notice">
+                <img src="/static/assets/info.svg" alt="">
+                Example listings only. These are not verified campus items.
+            </p>
+
+            <div class="item-grid">
+                <article class="item-card">
+                    <picture class="item-photo">
+                        <source media="(max-width: 700px)" srcset="/static/assets/headphones-mobile.jpg">
+                        <img src="/static/assets/headphones.jpg" alt="Black wireless headphones">
+                    </picture>
+                    <div class="item-info">
+                        <span class="item-status status-found">Found · Seeking owner</span>
+                        <h3>Wireless headphones</h3>
+                        <p class="item-category">Electronics</p>
+                        <div class="item-location">
+                            <p><img src="/static/assets/map-pin.svg" alt="">Campus Center</p>
+                            <time datetime="2026-10-21">Oct 21, 2026</time>
+                        </div>
+                        <a class="item-link" href="#board">View item <img src="/static/assets/arrow-up-right.svg" alt=""></a>
+                    </div>
+                </article>
+
+                <article class="item-card">
+                    <picture class="item-photo">
+                        <source media="(max-width: 700px)" srcset="/static/assets/water-bottle-mobile.jpg">
+                        <img src="/static/assets/water-bottle.jpg" alt="Green reusable water bottle">
+                    </picture>
+                    <div class="item-info">
+                        <span class="item-status status-lost">Lost · Seeking item</span>
+                        <h3>Green water bottle</h3>
+                        <p class="item-category">Bottles &amp; bags</p>
+                        <div class="item-location">
+                            <p><img src="/static/assets/map-pin.svg" alt="">Library</p>
+                            <time datetime="2026-10-21">Oct 21, 2026</time>
+                        </div>
+                        <a class="item-link" href="#board">View item <img src="/static/assets/arrow-up-right.svg" alt=""></a>
+                    </div>
+                </article>
+
+                <article class="item-card">
+                    <picture class="item-photo">
+                        <source media="(max-width: 700px)" srcset="/static/assets/keys-mobile.jpg">
+                        <img src="/static/assets/keys.jpg" alt="Keys with a blue fob">
+                    </picture>
+                    <div class="item-info">
+                        <span class="item-status status-found">Found · Seeking owner</span>
+                        <h3>Keys with a blue fob</h3>
+                        <p class="item-category">Keys &amp; IDs</p>
+                        <div class="item-location">
+                            <p><img src="/static/assets/map-pin.svg" alt="">New Academic Building</p>
+                            <time datetime="2026-10-20">Oct 20, 2026</time>
+                        </div>
+                        <a class="item-link" href="#board">View item <img src="/static/assets/arrow-up-right.svg" alt=""></a>
+                    </div>
+                </article>
+
+                <article class="item-card">
+                    <picture class="item-photo">
+                        <source media="(max-width: 700px)" srcset="/static/assets/tote-bag-mobile.jpg">
+                        <img src="/static/assets/tote-bag.jpg" alt="Cream canvas tote bag">
+                    </picture>
+                    <div class="item-info">
+                        <span class="item-status status-found">Found · Seeking owner</span>
+                        <h3>Canvas tote bag</h3>
+                        <p class="item-category">Bottles &amp; bags</p>
+                        <div class="item-location">
+                            <p><img src="/static/assets/map-pin.svg" alt="">Recreation Center</p>
+                            <time datetime="2026-10-20">Oct 20, 2026</time>
+                        </div>
+                        <a class="item-link" href="#board">View item <img src="/static/assets/arrow-up-right.svg" alt=""></a>
+                    </div>
+                </article>
+            </div>
+
+            <a class="browse-more" href="#board">Browse all items <img src="/static/assets/arrow-right.svg" alt=""></a>
+        </div>
+    </section>
+</body>
+</html>
