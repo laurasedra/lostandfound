@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>FindIt | Explore</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <!-- =====================================
+         SIDEBAR NAVIGATION
+    ====================================== -->
+
+    {% include '_sidebar.html' %}
+
+
+    <!-- =====================================
+         MAIN CONTENT
+    ====================================== -->
+
+    <main class="app-main">
+
+        <!-- =================================
+             PAGE HEADER
+        ================================== -->
+
+        <header class="page-header">
+
+            <div>
+
+                <h1>
+                    Explore Lost &amp; Found
+                </h1>
+
+                <p class="muted">
+                    Browse recent posts and help reunite
+                    belongings with their owners.
+                </p>
+
+            </div>
+
+            <!-- Create Post Button -->
+            <a
+                href="/create-post"
+                class="primary link-button"
+            >
+                + Create post
+            </a>
+
+        </header>
+
+
+        <!-- =================================
+             SEARCH AND FILTER SECTION
+        ================================== -->
+
+        <div class="filters">
+
+            <!-- Search Posts -->
+            <input
+                type="search"
+                id="searchPosts"
+                name="search"
+                placeholder="Search items or locations"
+                aria-label="Search lost and found posts"
+            >
+
+            <!-- Filter by Post Type -->
+            <select
+                id="typeFilter"
+                name="type"
+                aria-label="Filter posts by type"
+            >
+
+                <option value="">
+                    All posts
+                </option>
+
+                <option value="Lost">
+                    Lost
+                </option>
+
+                <option value="Found">
+                    Found
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- =================================
+             ERROR / STATUS MESSAGES
+        ================================== -->
+
+        <p
+            id="exploreNotice"
+            class="notice"
+            role="status"
+            aria-live="polite"
+        ></p>
+
+
+        <!-- =================================
+             POSTS DISPLAY SECTION
+        ================================== -->
+
+        <section
+            id="postGrid"
+            class="post-grid"
+            aria-label="Lost and found posts"
+        >
+
+            <!--
+                Posts are dynamically loaded
+                using JavaScript from:
+
+                GET /api/posts
+
+                Each post displays:
+                - Item photo
+                - Lost / Found status
+                - Item title
+                - Category
+                - Location
+                - Date
+                - Description
+                - Posted by
+                - Message user button
+
+                Users can also manage their
+                own posts.
+            -->
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================
+         JAVASCRIPT
+    ====================================== -->
+
+    <script src="/static/script.js"></script>
+
+</body>
+</html>

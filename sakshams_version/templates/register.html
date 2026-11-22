@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>FindIt | Register</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body class="login-body">
+
+    <main class="login-wrap">
+
+        <!-- Welcome Section -->
+        <section class="hero">
+
+            <div class="hero-icon">✦</div>
+
+            <h1>Join your community.</h1>
+
+            <p>
+                Help people reconnect with
+                what matters.
+            </p>
+
+        </section>
+
+        <!-- Registration Section -->
+        <section class="login-panel">
+
+            <div class="login-card">
+
+                <div class="brand large">
+                    ✦ FindIt
+                </div>
+
+                <h2>Create an account</h2>
+
+                <form id="registerForm">
+
+                    <!-- Full Name -->
+                    <label for="name">
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter your full name"
+                        maxlength="80"
+                        autocomplete="name"
+                        required
+                    >
+
+                    <!-- Email -->
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required
+                    >
+
+                    <!-- Password -->
+                    <label for="password">
+                        Password (8+ characters)
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Create a password"
+                        minlength="8"
+                        autocomplete="new-password"
+                        required
+                    >
+
+                    <!-- Sign Up Button -->
+                    <button
+                        class="primary full"
+                        type="submit"
+                    >
+                        Sign Up
+                    </button>
+
+                    <!-- Error / Success Message -->
+                    <p
+                        class="notice"
+                        id="notice"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
+
+                </form>
+
+                <p class="center small">
+                    Already have an account?
+                    <a href="/">
+                        Log In
+                    </a>
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="/static/script.js"></script>
+
+</body>
+</html>

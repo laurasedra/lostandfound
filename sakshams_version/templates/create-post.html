@@ -1,0 +1,329 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>FindIt | Create Post</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <!-- =====================================
+         SIDEBAR NAVIGATION
+    ====================================== -->
+
+    {% include '_sidebar.html' %}
+
+
+    <!-- =====================================
+         MAIN CONTENT
+    ====================================== -->
+
+    <main class="app-main">
+
+        <!-- Page Header -->
+        <header class="page-header">
+
+            <div>
+                <h1>Create a post</h1>
+
+                <p class="muted">
+                    Help your community find or return an item.
+                </p>
+            </div>
+
+        </header>
+
+
+        <!-- =================================
+             CREATE POST FORM
+        ================================== -->
+
+        <div class="post-card">
+
+            <form id="postForm" enctype="multipart/form-data">
+
+                <!-- =========================
+                     POST TYPE
+                ========================== -->
+
+                <div class="field">
+
+                    <label>Post type</label>
+
+                    <div class="choice">
+
+                        <!-- Lost Item -->
+                        <label>
+                            <input
+                                type="radio"
+                                name="type"
+                                value="Lost"
+                                checked
+                            >
+
+                            🔎 Lost item
+                        </label>
+
+                        <!-- Found Item -->
+                        <label>
+                            <input
+                                type="radio"
+                                name="type"
+                                value="Found"
+                            >
+
+                            ✨ Found item
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =========================
+                     PHOTO UPLOAD
+                ========================== -->
+
+                <div class="field">
+
+                    <label for="photo">
+                        Item photo (optional)
+                    </label>
+
+                    <label
+                        class="upload"
+                        for="photo"
+                    >
+
+                        <!-- Upload Placeholder -->
+                        <div id="uploadHint">
+
+                            📷
+
+                            <strong>
+                                Click to upload a photo
+                            </strong>
+
+                            <span>
+                                PNG or JPG, up to 5 MB
+                            </span>
+
+                        </div>
+
+                        <!-- Image Preview -->
+                        <img
+                            id="preview"
+                            alt="Selected item preview"
+                            hidden
+                        >
+
+                    </label>
+
+                    <!-- File Input -->
+                    <input
+                        type="file"
+                        id="photo"
+                        name="photo"
+                        accept="image/png,image/jpeg"
+                        hidden
+                    >
+
+                </div>
+
+
+                <!-- =========================
+                     ITEM TITLE
+                ========================== -->
+
+                <div class="field">
+
+                    <label for="title">
+                        Item title
+                    </label>
+
+                    <input
+                        type="text"
+                        id="title"
+                        name="title"
+                        maxlength="80"
+                        placeholder="Black wallet near library"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- =========================
+                     ITEM CATEGORY
+                ========================== -->
+
+                <div class="field">
+
+                    <label for="category">
+                        Category
+                    </label>
+
+                    <select
+                        id="category"
+                        name="category"
+                        required
+                    >
+
+                        <option value="">
+                            Select category
+                        </option>
+
+                        <option value="Electronics">
+                            Electronics
+                        </option>
+
+                        <option value="Keys">
+                            Keys
+                        </option>
+
+                        <option value="Wallets & Bags">
+                            Wallets &amp; Bags
+                        </option>
+
+                        <option value="Clothing">
+                            Clothing
+                        </option>
+
+                        <option value="Documents">
+                            Documents
+                        </option>
+
+                        <option value="Other">
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- =========================
+                     ITEM LOCATION
+                ========================== -->
+
+                <div class="field">
+
+                    <label for="location">
+                        Last seen / found location
+                    </label>
+
+                    <input
+                        type="text"
+                        id="location"
+                        name="location"
+                        maxlength="180"
+                        placeholder="Student Center, 2nd floor"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- =========================
+                     DATE
+                ========================== -->
+
+                <div class="field">
+
+                    <label for="date">
+                        Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="date"
+                        name="date"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- =========================
+                     DESCRIPTION
+                ========================== -->
+
+                <div class="field">
+
+                    <label for="description">
+                        Description
+                    </label>
+
+                    <textarea
+                        id="description"
+                        name="description"
+                        rows="5"
+                        maxlength="5000"
+                        placeholder="Describe the item, identifying features, and any additional details..."
+                        required
+                    ></textarea>
+
+                </div>
+
+
+                <!-- =========================
+                     FORM ACTION BUTTONS
+                ========================== -->
+
+                <div class="actions">
+
+                    <!-- Clear Form -->
+                    <button
+                        type="reset"
+                        class="secondary"
+                    >
+                        Clear
+                    </button>
+
+                    <!-- Publish Post -->
+                    <button
+                        type="submit"
+                        class="primary"
+                    >
+                        Publish post
+                    </button>
+
+                </div>
+
+
+                <!-- =========================
+                     STATUS / ERROR MESSAGE
+                ========================== -->
+
+                <p
+                    id="postNotice"
+                    class="notice"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+
+            </form>
+
+        </div>
+
+    </main>
+
+
+    <!-- =====================================
+         JAVASCRIPT
+    ====================================== -->
+
+    <script src="/static/script.js"></script>
+
+</body>
+</html>

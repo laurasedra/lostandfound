@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>FindIt | Messages</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <!-- =====================================
+         SIDEBAR NAVIGATION
+    ====================================== -->
+
+    {% include '_sidebar.html' %}
+
+
+    <!-- =====================================
+         DIRECT MESSAGES MAIN LAYOUT
+    ====================================== -->
+
+    <main class="messages-main">
+
+        <!-- =================================
+             LEFT SECTION: INBOX
+        ================================== -->
+
+        <section class="inbox">
+
+            <!-- Inbox Header -->
+            <header>
+
+                <h2>Messages</h2>
+
+                <p class="muted">
+                    Your conversations
+                </p>
+
+                <!-- Search Conversations -->
+                <input
+                    type="search"
+                    id="searchChats"
+                    name="searchChats"
+                    placeholder="Search conversations"
+                    aria-label="Search conversations"
+                >
+
+                <!-- New Message Button -->
+                <button
+                    type="button"
+                    id="newChatButton"
+                    class="secondary full"
+                >
+                    + New message
+                </button>
+
+            </header>
+
+
+            <!-- =============================
+                 CONVERSATION LIST
+            ============================== -->
+
+            <div
+                id="chatList"
+                aria-label="Your conversations"
+            >
+
+                <!--
+                    Conversations are loaded
+                    dynamically using JavaScript.
+
+                    Each conversation displays:
+                    - User avatar
+                    - User name
+                    - Last message preview
+
+                    API Endpoint:
+                    GET /api/conversations
+                -->
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             RIGHT SECTION: CHAT WINDOW
+        ================================== -->
+
+        <section class="conversation">
+
+            <!-- =============================
+                 CHAT HEADER
+            ============================== -->
+
+            <header class="chat-header">
+
+                <!-- Selected User Avatar -->
+                <div
+                    class="avatar"
+                    id="chatAvatar"
+                    aria-hidden="true"
+                >
+                    ?
+                </div>
+
+                <!-- Selected User Information -->
+                <div>
+
+                    <strong id="chatName">
+                        Select a conversation
+                    </strong>
+
+                    <div class="muted small">
+                        Lost &amp; Found community
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- =============================
+                 CHAT MESSAGES
+            ============================== -->
+
+            <div
+                id="chatMessages"
+                class="chat-messages"
+                role="log"
+                aria-label="Conversation messages"
+                aria-live="polite"
+                aria-relevant="additions"
+            >
+
+                <!-- Default Message -->
+                <p class="muted">
+                    Choose a conversation or
+                    start a new message.
+                </p>
+
+                <!--
+                    Messages are dynamically
+                    loaded from the backend.
+
+                    API Endpoint:
+                    GET /api/messages/<user_id>
+
+                    Sent messages use:
+                    class="bubble mine"
+
+                    Received messages use:
+                    class="bubble"
+                -->
+
+            </div>
+
+
+            <!-- =============================
+                 MESSAGE COMPOSER
+            ============================== -->
+
+            <form
+                id="messageForm"
+                class="composer"
+            >
+
+                <!-- Message Input -->
+                <input
+                    type="text"
+                    id="messageInput"
+                    name="message"
+                    placeholder="Message..."
+                    aria-label="Type your message"
+                    autocomplete="off"
+                    maxlength="2000"
+                    required
+                >
+
+                <!-- Send Button -->
+                <button
+                    type="submit"
+                    class="primary"
+                >
+                    Send
+                </button>
+
+            </form>
+
+
+            <!-- =============================
+                 ERROR / STATUS MESSAGE
+            ============================== -->
+
+            <p
+                id="messageNotice"
+                class="notice"
+                role="status"
+                aria-live="polite"
+            ></p>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================
+         JAVASCRIPT
+    ====================================== -->
+
+    <script src="/static/script.js"></script>
+
+</body>
+</html>
