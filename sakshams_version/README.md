@@ -63,14 +63,14 @@ Open **http://127.0.0.1:5001** and make an account on the Register page.
 You have to set the password again each time you open a new terminal.
 
 Other settings (`MYSQL_USER`, `MYSQL_HOST`, `MYSQL_PORT`, `MYSQL_DATABASE`, `SECRET_KEY`) are set the
-same way. The defaults are `root`, `localhost`, `3306` and `findit`. See `.env.example`.
+same way. The defaults are `root`, `localhost`, `3306` and `lostandfound`. See `.env.example`.
 
 ## Looking at the data
 
 In MySQL Workbench (or the `mysql` command line):
 
 ```sql
-USE findit;
+USE lostandfound;
 SELECT * FROM users;
 SELECT * FROM posts;
 SELECT * FROM messages;
