@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f6ee">
+    <title>{{ post.title if post else 'Item not found' }} | SUNY Old Westbury</title>
+    <link rel="stylesheet" href="/static/stylesheet.css">
+    <link rel="stylesheet" href="/static/pages.css">
+</head>
+<body>
+    {% include '_header.html' %}
+
+    <main class="page">
+        <a class="back-link" href="/board">
+            <img src="/static/assets/arrow-right.svg" alt="">
+            Back to campus board
+        </a>
+
+        {% if not post %}
+        <section class="panel empty-state">
+            <h1>We couldn't find that item.</h1>
+            <p>It may have been removed by the person who posted it.</p>
+        </section>
+        {% else %}
+        {% set is_lost = post.type == 'Lost' %}
+        {% set is_mine = me and me.id == post.author_id %}
+
+        <article class="panel item-detail">
+            <figure class="item-detail-photo">
+                {% if post.image_url %}
+                <img src="{{ post.image_url }}" alt="{{ post.title }}">
+                {% else %}
+                <div class="photo-placeholder">No photo shared</div>
+                {% endif %}
+                <figcaption>Photo shared by @{{ post.author_username }}</figcaption>
+            </figure>
+
+            <div class="item-detail-info">
+                <div class="item-detail-top">
+                    <span class="item-status {{ 'status-lost' if is_lost else 'status-found' }}">
+                        {{ 'Lost · Seeking item' if is_lost else 'Found · Seeking owner' }}
+                    </span>
+
+                    {% if post.status == 'removed' %}
+                    <span class="item-status status-removed">Removed by a moderator</span>
+                    {% elif not is_mine %}
+                    <!-- Report post (section 3.7). Signed-out people are sent to sign in first. -->
+                    <details class="report-post" id="reportPost">
+                        <summary>
+                            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"
+                                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M4 22V4"/><path d="M4 4h13l-2 4 2 4H4"/>
+                            </svg>
+                            Report post
+                        </summary>
+                        {% if me %}
+                        <form class="form report-post-form" id="reportPostForm" data-post-id="{{ post.id }}">
+                            <label for="reportReason">What’s wrong?</label>
+                            <textarea id="reportReason" rows="2" maxlength="500" required
+                                      placeholder="Fake listing, asking for payment, offensive…"></textarea>
+                            <label for="reportEvidence">Evidence <span class="optional">(optional)</span></label>
+                            <textarea id="reportEvidence" rows="3" maxlength="5000"
+                                      placeholder="Paste the messages or describe what happened."></textarea>
+                            <button class="button button-primary" type="submit">Send to moderators</button>
+                            <p class="form-error" id="reportError" role="status"></p>
+                        </form>
+                        {% else %}
+                        <p class="report-post-signin"><a href="/sign-in?next=/items/{{ post.id }}">Sign in</a> to report a post.</p>
+                        {% endif %}
+                    </details>
+                    {% endif %}
+                </div>
+                <h1>{{ post.title }}</h1>
+                <p class="item-detail-category">{{ post.category }}</p>
+
+                <dl class="item-facts">
+                    <div>
+                        <dt><img src="/static/assets/map-pin.svg" alt="">{{ 'Last seen' if is_lost else 'Found at' }}</dt>
+                        <dd>{{ post.building }}</dd>
+                    </div>
+                    <div>
+                        <dt>{{ 'Date lost' if is_lost else 'Date found' }}</dt>
+                        <dd><time datetime="{{ post.date }}">{{ post.date | longdate }}</time></dd>
+                    </div>
+                </dl>
+
+                {% if drop_off %}
+                <p class="drop-off-note">
+                    <img src="/static/assets/shield-check.svg" alt="">
+                    <span>Left at <strong>{{ drop_off.name }}</strong> ({{ drop_off.building }}) · {{ drop_off.hours }}</span>
+                </p>
+                {% endif %}
+
+                <h2>About this item</h2>
+                <p class="item-description">{{ post.description }}</p>
+
+                <div class="poster">
+                    <span class="avatar" aria-hidden="true">{{ post.author_username[:2] | upper }}</span>
+                    <div>
+                        <strong>@{{ post.author_username }}</strong>
+                        <span>Original poster</span>
+                    </div>
+                </div>
+
+                {% if post.status == 'resolved' %}
+                <p class="item-closed">This item has been returned.</p>
+                {% elif is_mine %}
+                <a class="button button-outline item-action" href="/messages">See messages about your items</a>
+                <p class="item-action-note">This is your post. Replies show up in Messages.</p>
+                {% else %}
+                <button class="button button-primary item-action" id="startChat" type="button"
+                        data-post-id="{{ post.id }}">
+                    {{ 'I found your item!' if is_lost else 'I think this is mine!' }}
+                </button>
+                <p class="item-action-note" id="startChatNote">
+                    <img src="/static/assets/shield-check.svg" alt="">
+                    Verified campus account required to message.
+                </p>
+                {% endif %}
+            </div>
+        </article>
+
+        <aside class="privacy-reminder item-tip">
+            <img src="/static/assets/shield-check.svg" alt="">
+            <div>
+                <h3>{{ 'Found it? Start with a private message.' if is_lost else 'Think it’s yours? Start with a private message.' }}</h3>
+                <p>Arrange a handoff in a staffed, public campus space. Keep identifying details private until you've confirmed ownership. Both of you confirm the return before this post is resolved.</p>
+            </div>
+        </aside>
+        {% endif %}
+    </main>
+
+    {% include '_footer.html' %}
+
+    <script src="/static/item.js"></script>
+</body>
+</html>

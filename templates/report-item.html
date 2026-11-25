@@ -3,40 +3,109 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Report Item</title>
+    <meta name="theme-color" content="#f7f6ee">
+    <title>Report an item | SUNY Old Westbury</title>
+    <link rel="stylesheet" href="/static/stylesheet.css">
+    <link rel="stylesheet" href="/static/pages.css">
 </head>
 <body>
-    <header class="site-header">
-        <a class="brand" href="#top" aria-label="SUNY Old Westbury Campus Lost and Found home">
-            <picture class="brand-mark">
-                <source media="(max-width: 700px)" srcset="/static/assets/ow-mark-mobile.jpg">
-                <img src="/static/assets/ow-logo.jpg" alt="">
-            </picture>
-            <span class="brand-copy">
-                <span class="brand-name">SUNY Old Westbury</span>
-                <span class="brand-subtitle">Campus lost & found</span>
-            </span>
+    {% include '_header.html' %}
+
+    <main class="page">
+        <a class="back-link" href="/board">
+            <img src="/static/assets/arrow-right.svg" alt="">
+            Back to campus board
         </a>
+        <div class="page-heading">
+            <h1 class="page-title">Report an item</h1>
+            <p>A few details can help bring an item and its owner back together.</p>
+        </div>
 
-        <nav class="desktop-nav" aria-label="Main navigation">
-            <a href="#board">Browse items</a>
-            <a class="nav-guidance" href="#how-it-works">How it works</a>
-            <a class="button button-primary nav-report" href="#board">
-                <img src="/static/assets/plus.svg" alt="">
-                Report an item
-            </a>
-        </nav>
+        <form class="panel form report-form" id="reportForm" enctype="multipart/form-data">
+            <div class="report-column">
+                <fieldset>
+                    <legend>I’m reporting something…</legend>
+                    <div class="toggle-group">
+                        <label class="toggle"><input type="radio" name="type" value="Lost" checked> Lost</label>
+                        <label class="toggle"><input type="radio" name="type" value="Found"> Found</label>
+                    </div>
+                    <p class="form-hint" id="typeHint">Lost an item? Tell us where you last saw it.</p>
+                </fieldset>
 
-        <details class="mobile-menu">
-            <summary aria-label="Open navigation menu">
-                <img src="/static/assets/menu.svg" alt="">
-            </summary>
-            <nav aria-label="Mobile navigation">
-                <a href="#board">Browse items</a>
-                <a href="#how-it-works">How it works</a>
-                <a href="#board">Report an item</a>
-            </nav>
-        </details>
-    </header>
+                <label for="title">Item name</label>
+                <input type="text" id="title" name="title" maxlength="80" placeholder="Green water bottle" required>
+
+                <fieldset>
+                    <legend>Category</legend>
+                    <div class="chip-group">
+                        {% for category in categories %}
+                        <label class="chip"><input type="radio" name="category" value="{{ category }}" required> {{ category }}</label>
+                        {% endfor %}
+                    </div>
+                </fieldset>
+
+                <div class="form-row">
+                    <div>
+                        <label for="building" id="buildingLabel">Last seen on campus</label>
+                        <select id="building" name="building" required>
+                            <option value="">Choose a location</option>
+                            {% for building in buildings %}
+                            <option>{{ building }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div>
+                        <label for="date" id="dateLabel">Date lost</label>
+                        <input type="date" id="date" name="date" required>
+                        <p class="form-hint">Use your best estimate if you’re not sure.</p>
+                    </div>
+                </div>
+
+                <!-- Only for found items: shown by report.js when "Found" is picked -->
+                <div id="dropOffField" hidden>
+                    <label for="dropOff">Left it at a drop-off point? <span class="optional">(optional)</span></label>
+                    <select id="dropOff" name="drop_off_id">
+                        <option value="">No, I still have it</option>
+                        {% for drop_off in drop_offs %}
+                        <option value="{{ drop_off.id }}">{{ drop_off.name }} · {{ drop_off.hours }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <div class="report-column">
+                <label for="photo">Photo <span class="optional">(optional)</span></label>
+                <label class="upload" for="photo">
+                    <span id="uploadHint">
+                        <strong>Add a photo</strong>
+                        JPG or PNG · Up to 5 MB
+                    </span>
+                    <img id="photoPreview" alt="Selected photo preview" hidden>
+                </label>
+                <input class="visually-hidden" type="file" id="photo" name="photo" accept="image/png,image/jpeg">
+
+                <label for="description">Description</label>
+                <textarea id="description" name="description" rows="4" maxlength="5000" required
+                          placeholder="Sage green stainless steel bottle with a silver screw-top lid."></textarea>
+                <p class="form-hint">Include the color, brand or general appearance. Keep ownership-proof details private.</p>
+
+                <aside class="privacy-reminder">
+                    <img src="/static/assets/shield-check.svg" alt="">
+                    <div>
+                        <h3>Share the item, not your personal info.</h3>
+                        <p>Keep phone numbers, personal email addresses and student ID details out of your description.</p>
+                    </div>
+                </aside>
+
+                <button class="button button-primary form-submit" id="submitButton" type="submit">Submit lost item report</button>
+                <p class="form-error" id="formError" role="status"></p>
+                <p class="form-hint">Your item will appear on the campus board. For the @oldwestbury.edu community only.</p>
+            </div>
+        </form>
+    </main>
+
+    {% include '_footer.html' %}
+
+    <script src="/static/report.js"></script>
 </body>
 </html>

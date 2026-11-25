@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f6ee">
+    <title>Messages | SUNY Old Westbury</title>
+    <link rel="stylesheet" href="/static/stylesheet.css">
+    <link rel="stylesheet" href="/static/pages.css">
+</head>
+<body>
+    {% include '_header.html' %}
+
+    <main class="page">
+        <h1 class="page-title">Messages</h1>
+
+        <!-- "has-chat" is added by messages.js when a conversation is open (on phones this hides the list) -->
+        <div class="panel inbox" id="inbox">
+
+            <!-- Left: list of conversations -->
+            <section class="inbox-list" aria-labelledby="conversationsTitle">
+                <div class="inbox-list-header">
+                    <h2 id="conversationsTitle">Your conversations</h2>
+                    <span id="conversationCount">0</span>
+                </div>
+
+                <div id="conversationList">
+                    <!-- Filled in by messages.js from GET /api/conversations -->
+                </div>
+
+                <div class="inbox-safety">
+                    <img src="/static/assets/shield-check.svg" alt="">
+                    <h3>A safer campus connection.</h3>
+                    <p>Keep passwords and verification codes private. Plan handoffs in a staffed, public campus space.</p>
+                </div>
+            </section>
+
+            <!-- Right: the open conversation -->
+            <section class="chat" aria-label="Conversation">
+                <header class="chat-header">
+                    <button class="chat-back" id="chatBack" type="button" aria-label="Back to conversations">
+                        <img src="/static/assets/arrow-right.svg" alt="">
+                    </button>
+                    <span class="avatar" id="chatAvatar" aria-hidden="true"></span>
+                    <div class="chat-who">
+                        <strong id="chatName">Select a conversation</strong>
+                        <a id="chatPostLink" href="/board"></a>
+                    </div>
+                </header>
+
+                <!-- Handoff: plan a meetup (arrangeMeet) or pick an approved drop-off point (arrangeDrop) -->
+                <div class="handoff-bar" id="handoffBar" hidden>
+                    <div class="handoff-summary">
+                        <p id="handoffText">No handoff planned yet.</p>
+                        <div class="handoff-actions">
+                            <button class="button button-outline" id="meetButton" type="button">Plan a meetup</button>
+                            <button class="button button-outline" id="dropButton" type="button">Use a drop-off point</button>
+                        </div>
+                    </div>
+
+                    <form class="handoff-form" id="meetForm" hidden>
+                        <label>When <input type="datetime-local" id="meetTime" required></label>
+                        <label>Where <input type="text" id="meetPlace" maxlength="120" required
+                                            placeholder="Campus Center info desk"></label>
+                        <button class="button button-primary" type="submit">Save</button>
+                        <button class="button button-outline" type="button" data-cancel>Cancel</button>
+                    </form>
+
+                    <form class="handoff-form" id="dropForm" hidden>
+                        <label>Drop-off point <select id="dropSelect" required></select></label>
+                        <button class="button button-primary" type="submit">Save</button>
+                        <button class="button button-outline" type="button" data-cancel>Cancel</button>
+                    </form>
+                </div>
+
+                <!-- Confirm-return bar: both people confirm, then the post is resolved -->
+                <div class="confirm-bar" id="confirmBar" hidden>
+                    <p id="confirmText"></p>
+                    <button class="button button-outline" id="confirmButton" type="button">Confirm return</button>
+                </div>
+
+                <div class="chat-thread" id="chatThread" role="log" aria-live="polite">
+                    <p class="chat-empty" id="chatEmpty">Pick a conversation, or find an item on the
+                        <a href="/board">campus board</a> and message the poster.</p>
+                </div>
+
+                <form class="composer" id="composer">
+                    <label class="visually-hidden" for="messageInput">Message</label>
+                    <input id="messageInput" type="text" placeholder="Message..." maxlength="2000"
+                           autocomplete="off" disabled>
+                    <button class="button button-primary" type="submit" disabled>Send</button>
+                </form>
+                <p class="chat-error" id="chatError" role="status"></p>
+            </section>
+        </div>
+    </main>
+
+    {% include '_footer.html' %}
+
+    <script src="/static/messages.js"></script>
+</body>
+</html>

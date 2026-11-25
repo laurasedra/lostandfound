@@ -6,42 +6,46 @@
     <meta name="theme-color" content="#f7f6ee">
     <title>Sign in | SUNY Old Westbury</title>
     <link rel="stylesheet" href="/static/stylesheet.css">
+    <link rel="stylesheet" href="/static/pages.css">
 </head>
 <body>
-    <header class="site-header">
-        <a class="brand" href="#top" aria-label="SUNY Old Westbury Campus Lost and Found home">
-            <picture class="brand-mark">
-                <source media="(max-width: 700px)" srcset="/static/assets/ow-mark-mobile.jpg">
-                <img src="/static/assets/ow-logo.jpg" alt="">
-            </picture>
-            <span class="brand-copy">
-                <span class="brand-name">SUNY Old Westbury</span>
-                <span class="brand-subtitle">Campus lost & found</span>
-            </span>
-        </a>
+    {% include '_header.html' %}
 
-        <nav class="desktop-nav" aria-label="Main navigation">
-            <a href="#board">Browse items</a>
-            <a class="nav-guidance" href="#how-it-works">How it works</a>
-            <a class="button button-primary nav-report" href="#board">
-                <img src="/static/assets/plus.svg" alt="">
-            </a>
-        </nav>
+    <main class="auth">
+        <section class="auth-intro">
+            <p class="eyebrow">Our campus. Our community.</p>
+            <h1>A little help finding your way back.</h1>
+            <p>Left it on campus? Found it on your way to class? Help reconnect our community with the things that matter.</p>
+            <figure class="hero-image auth-image">
+                <img src="/static/assets/campus-building.jpg" alt="New Academic Building on campus">
+                <figcaption>Less searching. More reconnecting.</figcaption>
+            </figure>
+        </section>
 
-        <details class="mobile-menu">
-            <summary aria-label="Open navigation menu">
-                <img src="/static/assets/menu.svg" alt="">
-            </summary>
-            <nav aria-label="Mobile navigation">
-                <a href="#board">Browse items</a>
-                <a href="#how-it-works">How it works</a>
-                <a href="#board">Report an item</a>
-            </nav>
-        </details>
-    </header>
+        <section class="auth-panel">
+            <p class="eyebrow">Welcome back</p>
+            <h2>Sign in to your campus account</h2>
+            <p class="auth-lead">An @oldwestbury.edu email is required to sign in.</p>
 
-    <main>
-         
+            <form class="form" id="signInForm">
+                <label for="email">Campus email</label>
+                <input type="email" id="email" name="email" placeholder="name@oldwestbury.edu"
+                       autocomplete="email" required>
+
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Your password"
+                       autocomplete="current-password" required>
+
+                <button class="button button-primary form-submit" type="submit">Sign in</button>
+                <p class="form-error" id="formError" role="status"></p>
+            </form>
+
+            <p class="auth-switch">New to campus lost &amp; found? <a href="/sign-up">Create an account</a></p>
+        </section>
     </main>
+
+    {% include '_footer.html' %}
+
+    <script src="/static/auth.js"></script>
 </body>
 </html>

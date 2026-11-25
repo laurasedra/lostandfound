@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f6ee">
+    <title>Moderation | SUNY Old Westbury</title>
+    <link rel="stylesheet" href="/static/stylesheet.css">
+    <link rel="stylesheet" href="/static/pages.css">
+</head>
+<body>
+    {% include '_header.html' %}
+
+    <main class="page">
+        {% if not allowed %}
+        <section class="panel empty-state">
+            <h1>Moderators only.</h1>
+            <p>This page is for campus moderators. If you think you should have access, ask the site admin.</p>
+        </section>
+        {% else %}
+        <div class="page-heading">
+            <h1 class="page-title">Moderation</h1>
+            <p>Review reported posts. Check the chats, then remove the post, ban the author, or dismiss the report.</p>
+        </div>
+
+        <div class="status-tabs mod-tabs" id="modTabs" aria-label="Filter reports">
+            <button class="status-tab is-active" type="button" aria-pressed="true" data-status="open">Open</button>
+            <button class="status-tab" type="button" aria-pressed="false" data-status="resolved">Resolved</button>
+            <button class="status-tab" type="button" aria-pressed="false" data-status="dismissed">Dismissed</button>
+        </div>
+
+        <p class="example-notice" role="status">
+            <img src="/static/assets/info.svg" alt="">
+            <span id="modNotice">Loading reports…</span>
+        </p>
+
+        <!-- Filled in by moderation.js from GET /api/moderation/reports -->
+        <div class="report-list" id="reportList"></div>
+        {% endif %}
+    </main>
+
+    {% include '_footer.html' %}
+
+    {% if allowed %}<script src="/static/moderation.js"></script>{% endif %}
+</body>
+</html>

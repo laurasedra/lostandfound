@@ -1,0 +1,70 @@
+<header class="site-header">
+    <a class="brand" href="/" aria-label="SUNY Old Westbury Campus Lost and Found home">
+        <picture class="brand-mark">
+            <source media="(max-width: 700px)" srcset="/static/assets/ow-mark-mobile.jpg">
+            <img src="/static/assets/ow-logo.jpg" alt="">
+        </picture>
+        <span class="brand-copy">
+            <span class="brand-name">SUNY Old Westbury</span>
+            <span class="brand-subtitle">Campus lost &amp; found</span>
+        </span>
+    </a>
+
+    <div class="header-actions">
+        <nav class="desktop-nav" aria-label="Main navigation">
+            <a href="/board">Browse items</a>
+            <a class="nav-guidance" href="/#how-it-works">How it works</a>
+            <a href="/messages">Messages</a>
+            {% if me and me.is_moderator %}<a href="/moderation">Moderation</a>{% endif %}
+            {% if me %}
+            <button class="nav-link-button" type="button" data-sign-out>Sign out</button>
+            {% else %}
+            <a href="/sign-in">Sign in</a>
+            {% endif %}
+            <a class="button button-primary nav-report" href="/report">
+                <img src="/static/assets/plus.svg" alt="">
+                Report an item
+            </a>
+        </nav>
+
+        {% if me %}
+        <!-- Notification bell: filled in by header.js from GET /api/notifications -->
+        <details class="bell" id="bell">
+            <summary aria-label="Notifications">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
+                    <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+                </svg>
+                <span class="bell-count" id="bellCount" hidden></span>
+            </summary>
+            <div class="bell-panel">
+                <div class="bell-panel-header">
+                    <strong>Notifications</strong>
+                    <button type="button" id="bellMarkAll">Mark all read</button>
+                </div>
+                <div id="bellList"><p class="bell-empty">Nothing yet.</p></div>
+            </div>
+        </details>
+        {% endif %}
+
+        <details class="mobile-menu">
+            <summary aria-label="Open navigation menu">
+                <img src="/static/assets/menu.svg" alt="">
+            </summary>
+            <nav aria-label="Mobile navigation">
+                <a href="/board">Browse items</a>
+                <a href="/#how-it-works">How it works</a>
+                <a href="/messages">Messages</a>
+                <a href="/report">Report an item</a>
+                {% if me and me.is_moderator %}<a href="/moderation">Moderation</a>{% endif %}
+                {% if me %}
+                <button class="nav-link-button" type="button" data-sign-out>Sign out</button>
+                {% else %}
+                <a href="/sign-in">Sign in</a>
+                {% endif %}
+            </nav>
+        </details>
+    </div>
+</header>
+<script src="/static/header.js" defer></script>
