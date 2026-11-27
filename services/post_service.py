@@ -70,7 +70,9 @@ class PostService(IPostService):
         return post
 
     def set_status(self, post_id, user, status):
-        self._own_post(post_id, user)
+        post = self._own_post(post_id, user)
+        if post.status == PostStatus.REMOVED:
+            raise ServiceError('This post was removed by a moderator.', 403)
         try:
             status = PostStatus(status)
         except ValueError:
@@ -79,7 +81,7 @@ class PostService(IPostService):
             raise ServiceError('Only moderators can remove posts.', 403)
         execute('UPDATE posts SET status = %s WHERE id = %s', (status.value, post_id))
         return self.get_post(post_id)
-
+    
     def delete_post(self, post_id, user):
         post = self._own_post(post_id, user)
         execute('DELETE FROM posts WHERE id = %s', (post_id,))
