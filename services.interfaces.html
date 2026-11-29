@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module services.interfaces</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="services.html" class="white">services</a>.interfaces</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="your_file_path">your_file_path</a></td></tr></table>
+    <p><span class="code">Service&nbsp;interfaces:&nbsp;what&nbsp;each&nbsp;control&nbsp;object&nbsp;in&nbsp;the&nbsp;design&nbsp;can&nbsp;do.<br>
+&nbsp;<br>
+These&nbsp;match&nbsp;the&nbsp;control&nbsp;objects&nbsp;in&nbsp;the&nbsp;sequence&nbsp;diagrams&nbsp;(PostControl,&nbsp;MessageControl,<br>
+ModerationControl).&nbsp;Routes&nbsp;only&nbsp;talk&nbsp;to&nbsp;these&nbsp;methods,&nbsp;never&nbsp;to&nbsp;the&nbsp;database&nbsp;directly,<br>
+so&nbsp;a&nbsp;teammate&nbsp;can&nbsp;change&nbsp;how&nbsp;a&nbsp;service&nbsp;works&nbsp;without&nbsp;touching&nbsp;the&nbsp;routes.<br>
+&nbsp;<br>
+Each&nbsp;interface&nbsp;is&nbsp;an&nbsp;abstract&nbsp;class.&nbsp;A&nbsp;concrete&nbsp;service&nbsp;(e.g.&nbsp;PostService&nbsp;in<br>
+post_service.py)&nbsp;inherits&nbsp;from&nbsp;it&nbsp;and&nbsp;must&nbsp;implement&nbsp;every&nbsp;method,&nbsp;or&nbsp;Python<br>
+refuses&nbsp;to&nbsp;create&nbsp;it.<br>
+&nbsp;<br>
+When&nbsp;something&nbsp;goes&nbsp;wrong&nbsp;in&nbsp;a&nbsp;way&nbsp;the&nbsp;user&nbsp;should&nbsp;hear&nbsp;about&nbsp;(wrong&nbsp;password,<br>
+post&nbsp;not&nbsp;found,&nbsp;not&nbsp;your&nbsp;post),&nbsp;a&nbsp;service&nbsp;raises&nbsp;<a href="#ServiceError">ServiceError</a>&nbsp;with&nbsp;a&nbsp;message&nbsp;and<br>
+an&nbsp;HTTP&nbsp;status.&nbsp;app.py&nbsp;turns&nbsp;that&nbsp;into&nbsp;a&nbsp;JSON&nbsp;error&nbsp;response.&nbsp;An&nbsp;optional&nbsp;`code`<br>
+gives&nbsp;the&nbsp;browser&nbsp;something&nbsp;to&nbsp;check,&nbsp;e.g.&nbsp;'unverified'&nbsp;sends&nbsp;people&nbsp;to&nbsp;/verify.</span></p>
+<p>
+<table class="section">
+<tr class="decor index-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Classes</strong></td></tr>
+    
+<tr><td class="decor index-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl>
+<dt class="heading-text"><a href="abc.html#ABC">abc.ABC</a>(<a href="builtins.html#object">builtins.object</a>)
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="services.interfaces.html#IAuthService">IAuthService</a>
+</dt><dt class="heading-text"><a href="services.interfaces.html#IImageStorage">IImageStorage</a>
+</dt><dt class="heading-text"><a href="services.interfaces.html#IMessageService">IMessageService</a>
+</dt><dt class="heading-text"><a href="services.interfaces.html#IModerationService">IModerationService</a>
+</dt><dt class="heading-text"><a href="services.interfaces.html#INotificationService">INotificationService</a>
+</dt><dt class="heading-text"><a href="services.interfaces.html#IPostService">IPostService</a>
+</dt></dl>
+</dd>
+<dt class="heading-text"><a href="builtins.html#Exception">builtins.Exception</a>(<a href="builtins.html#BaseException">builtins.BaseException</a>)
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="services.interfaces.html#ServiceError">ServiceError</a>
+</dt></dl>
+</dd>
+</dl>
+ <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="IAuthService">class <strong>IAuthService</strong></a>(<a href="abc.html#ABC">abc.ABC</a>)</td></tr>
+    
+<tr><td class="decor title-decor"><span class="code">&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="services.interfaces.html#IAuthService">IAuthService</a></dd>
+<dd><a href="abc.html#ABC">abc.ABC</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="IAuthService-get_user"><strong>get_user</strong></a>(self, user_id: int) -&gt; Optional[models.User]</dt><dd><span class="code">The&nbsp;user&nbsp;with&nbsp;this&nbsp;id,&nbsp;or&nbsp;None.</span></dd></dl>
+
+<dl><dt><a name="IAuthService-login"><strong>login</strong></a>(self, email: str, password: str) -&gt; models.User</dt><dd><span class="code">Check&nbsp;the&nbsp;password.&nbsp;Locks&nbsp;the&nbsp;account&nbsp;after&nbsp;repeated&nbsp;failures;&nbsp;refuses&nbsp;banned&nbsp;users.</span></dd></dl>
+
+<dl><dt><a name="IAuthService-register"><strong>register</strong></a>(self, username: str, email: str, password: str) -&gt; models.User</dt><dd><span class="code">Create&nbsp;an&nbsp;account.&nbsp;Raises&nbsp;<a href="#ServiceError">ServiceError</a>&nbsp;if&nbsp;anything&nbsp;is&nbsp;invalid&nbsp;or&nbsp;taken.</span></dd></dl>
+
+<dl><dt><a name="IAuthService-send_verification_code"><strong>send_verification_code</strong></a>(self, user: models.User) -&gt; None</dt><dd><span class="code">verifyEmail()&nbsp;step&nbsp;1:&nbsp;email&nbsp;a&nbsp;6-digit&nbsp;code&nbsp;to&nbsp;the&nbsp;user's&nbsp;campus&nbsp;address.</span></dd></dl>
+
+<dl><dt><a name="IAuthService-verify_email"><strong>verify_email</strong></a>(self, user: models.User, code: str) -&gt; models.User</dt><dd><span class="code">verifyEmail()&nbsp;step&nbsp;2:&nbsp;check&nbsp;the&nbsp;code&nbsp;and&nbsp;mark&nbsp;the&nbsp;account&nbsp;verified.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>__abstractmethods__</strong> = frozenset({'get_user', 'login', 'register', 'send_verification_code', 'verify_email'})</dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="IImageStorage">class <strong>IImageStorage</strong></a>(<a href="abc.html#ABC">abc.ABC</a>)</td></tr>
+    
+<tr><td class="decor title-decor"><span class="code">&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="services.interfaces.html#IImageStorage">IImageStorage</a></dd>
+<dd><a href="abc.html#ABC">abc.ABC</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="IImageStorage-delete"><strong>delete</strong></a>(self, filename: str) -&gt; None</dt><dd><span class="code">Remove&nbsp;a&nbsp;stored&nbsp;photo.&nbsp;Does&nbsp;nothing&nbsp;if&nbsp;it's&nbsp;already&nbsp;gone.</span></dd></dl>
+
+<dl><dt><a name="IImageStorage-save"><strong>save</strong></a>(self, upload) -&gt; str</dt><dd><span class="code">Check&nbsp;and&nbsp;store&nbsp;an&nbsp;uploaded&nbsp;photo&nbsp;(a&nbsp;werkzeug&nbsp;FileStorage).&nbsp;Returns&nbsp;the&nbsp;stored&nbsp;filename.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>__abstractmethods__</strong> = frozenset({'delete', 'save'})</dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="IMessageService">class <strong>IMessageService</strong></a>(<a href="abc.html#ABC">abc.ABC</a>)</td></tr>
+    
+<tr><td class="decor title-decor"><span class="code">&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="services.interfaces.html#IMessageService">IMessageService</a></dd>
+<dd><a href="abc.html#ABC">abc.ABC</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="IMessageService-arrange_drop"><strong>arrange_drop</strong></a>(self, conversation: models.Conversation, user: models.User, drop_off_id: int) -&gt; models.Conversation</dt><dd><span class="code">arrangeDrop():&nbsp;choose&nbsp;one&nbsp;of&nbsp;the&nbsp;approved&nbsp;drop-off&nbsp;locations.</span></dd></dl>
+
+<dl><dt><a name="IMessageService-arrange_meet"><strong>arrange_meet</strong></a>(self, conversation: models.Conversation, user: models.User, time: datetime.datetime, place: str) -&gt; models.Conversation</dt><dd><span class="code">arrangeMeet(time,&nbsp;place)</span></dd></dl>
+
+<dl><dt><a name="IMessageService-confirm_return"><strong>confirm_return</strong></a>(self, conversation: models.Conversation, user: models.User) -&gt; models.Conversation</dt><dd><span class="code">confirmReturn():&nbsp;record&nbsp;this&nbsp;side's&nbsp;confirmation;&nbsp;resolve&nbsp;the&nbsp;post&nbsp;once&nbsp;both&nbsp;confirm.</span></dd></dl>
+
+<dl><dt><a name="IMessageService-get_conversation"><strong>get_conversation</strong></a>(self, conversation_id: int, user: models.User) -&gt; models.Conversation</dt><dd><span class="code">A&nbsp;conversation&nbsp;the&nbsp;user&nbsp;is&nbsp;part&nbsp;of.&nbsp;Raises&nbsp;<a href="#ServiceError">ServiceError</a>(404)&nbsp;otherwise.</span></dd></dl>
+
+<dl><dt><a name="IMessageService-get_messages"><strong>get_messages</strong></a>(self, conversation: models.Conversation, after_id: int = 0) -&gt; list[models.Message]</dt><dd><span class="code">Messages&nbsp;in&nbsp;order.&nbsp;after_id&nbsp;lets&nbsp;the&nbsp;page&nbsp;fetch&nbsp;only&nbsp;new&nbsp;ones.</span></dd></dl>
+
+<dl><dt><a name="IMessageService-list_conversations"><strong>list_conversations</strong></a>(self, user: models.User) -&gt; list[models.Conversation]</dt><dd><span class="code">The&nbsp;user's&nbsp;conversations,&nbsp;most&nbsp;recent&nbsp;activity&nbsp;first.</span></dd></dl>
+
+<dl><dt><a name="IMessageService-send_message"><strong>send_message</strong></a>(self, conversation: models.Conversation, sender: models.User, body: str) -&gt; models.Message</dt><dd><span class="code">send()</span></dd></dl>
+
+<dl><dt><a name="IMessageService-start_conversation"><strong>start_conversation</strong></a>(self, post_id: int, user: models.User) -&gt; tuple[models.Conversation, bool]</dt><dd><span class="code">foundReply()&nbsp;/&nbsp;sendDM():&nbsp;open&nbsp;a&nbsp;conversation&nbsp;with&nbsp;the&nbsp;post's&nbsp;author.<br>
+Returns&nbsp;(conversation,&nbsp;created).&nbsp;If&nbsp;one&nbsp;already&nbsp;exists,&nbsp;returns&nbsp;it&nbsp;with&nbsp;created=False.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>__abstractmethods__</strong> = frozenset({'arrange_drop', 'arrange_meet', 'confirm_return', 'get_conversation', 'get_messages', 'list_conversations', ...})</dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="IModerationService">class <strong>IModerationService</strong></a>(<a href="abc.html#ABC">abc.ABC</a>)</td></tr>
+    
+<tr><td class="decor title-decor"><span class="code">&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="services.interfaces.html#IModerationService">IModerationService</a></dd>
+<dd><a href="abc.html#ABC">abc.ABC</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="IModerationService-ban_user"><strong>ban_user</strong></a>(self, moderator: models.User, user_id: int, reason: str) -&gt; models.User</dt><dd><span class="code">banUser():&nbsp;block&nbsp;an&nbsp;account&nbsp;from&nbsp;signing&nbsp;in.</span></dd></dl>
+
+<dl><dt><a name="IModerationService-close_report"><strong>close_report</strong></a>(self, moderator: models.User, report_id: int, status: models.ReportStatus) -&gt; models.Report</dt><dd><span class="code">review()&nbsp;/&nbsp;close():&nbsp;mark&nbsp;a&nbsp;report&nbsp;resolved&nbsp;or&nbsp;dismissed.</span></dd></dl>
+
+<dl><dt><a name="IModerationService-get_chat_logs"><strong>get_chat_logs</strong></a>(self, moderator: models.User, post_id: int) -&gt; list[dict]</dt><dd><span class="code">investigateReport():&nbsp;every&nbsp;conversation&nbsp;about&nbsp;a&nbsp;post,&nbsp;with&nbsp;its&nbsp;messages.</span></dd></dl>
+
+<dl><dt><a name="IModerationService-list_reports"><strong>list_reports</strong></a>(self, moderator: models.User, status: Optional[models.ReportStatus] = &lt;ReportStatus.OPEN: 'open'&gt;) -&gt; list[models.Report]</dt><dd><span class="code">Reports&nbsp;for&nbsp;the&nbsp;moderator&nbsp;screen.&nbsp;Moderators&nbsp;only.</span></dd></dl>
+
+<dl><dt><a name="IModerationService-remove_post"><strong>remove_post</strong></a>(self, moderator: models.User, post_id: int) -&gt; models.Post</dt><dd><span class="code">Take&nbsp;a&nbsp;post&nbsp;off&nbsp;the&nbsp;board&nbsp;(status&nbsp;'removed').</span></dd></dl>
+
+<dl><dt><a name="IModerationService-report_post"><strong>report_post</strong></a>(self, reporter: models.User, post_id: int, reason: str, evidence: str = '') -&gt; models.Report</dt><dd><span class="code">submit():&nbsp;file&nbsp;a&nbsp;report&nbsp;about&nbsp;a&nbsp;post.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>__abstractmethods__</strong> = frozenset({'ban_user', 'close_report', 'get_chat_logs', 'list_reports', 'remove_post', 'report_post'})</dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="INotificationService">class <strong>INotificationService</strong></a>(<a href="abc.html#ABC">abc.ABC</a>)</td></tr>
+    
+<tr><td class="decor title-decor"><span class="code">&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="services.interfaces.html#INotificationService">INotificationService</a></dd>
+<dd><a href="abc.html#ABC">abc.ABC</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="INotificationService-list_for"><strong>list_for</strong></a>(self, user: models.User, limit: int = 20) -&gt; list[models.Notification]</dt><dd><span class="code">The&nbsp;user's&nbsp;most&nbsp;recent&nbsp;notifications,&nbsp;newest&nbsp;first.</span></dd></dl>
+
+<dl><dt><a name="INotificationService-mark_read"><strong>mark_read</strong></a>(self, user: models.User, link: Optional[str] = None) -&gt; None</dt><dd><span class="code">markRead():&nbsp;all&nbsp;of&nbsp;the&nbsp;user's&nbsp;notifications,&nbsp;or&nbsp;only&nbsp;those&nbsp;pointing&nbsp;at&nbsp;`link`.</span></dd></dl>
+
+<dl><dt><a name="INotificationService-send"><strong>send</strong></a>(self, user_id: int, text: str, link: Optional[str] = None) -&gt; None</dt><dd><span class="code"><a href="#INotificationService-send">send</a>():&nbsp;add&nbsp;a&nbsp;notification&nbsp;for&nbsp;a&nbsp;user.</span></dd></dl>
+
+<dl><dt><a name="INotificationService-unread_count"><strong>unread_count</strong></a>(self, user: models.User) -&gt; int</dt><dd><span class="code">How&nbsp;many&nbsp;unread&nbsp;notifications&nbsp;the&nbsp;user&nbsp;has&nbsp;(the&nbsp;number&nbsp;on&nbsp;the&nbsp;bell).</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>__abstractmethods__</strong> = frozenset({'list_for', 'mark_read', 'send', 'unread_count'})</dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="IPostService">class <strong>IPostService</strong></a>(<a href="abc.html#ABC">abc.ABC</a>)</td></tr>
+    
+<tr><td class="decor title-decor"><span class="code">&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="services.interfaces.html#IPostService">IPostService</a></dd>
+<dd><a href="abc.html#ABC">abc.ABC</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="IPostService-create_post"><strong>create_post</strong></a>(self, author: models.User, type: models.PostType, title: str, category: str, building: str, date: datetime.date, description: str, photo=None, drop_off_id: Optional[int] = None) -&gt; models.Post</dt><dd><span class="code">createPost():&nbsp;validate&nbsp;and&nbsp;save&nbsp;a&nbsp;new&nbsp;post,&nbsp;with&nbsp;an&nbsp;optional&nbsp;photo.<br>
+Found&nbsp;posts&nbsp;can&nbsp;say&nbsp;which&nbsp;drop-off&nbsp;location&nbsp;the&nbsp;item&nbsp;was&nbsp;left&nbsp;at.</span></dd></dl>
+
+<dl><dt><a name="IPostService-delete_post"><strong>delete_post</strong></a>(self, post_id: int, user: models.User) -&gt; None</dt><dd><span class="code">deletePost().&nbsp;Only&nbsp;the&nbsp;author&nbsp;may&nbsp;do&nbsp;this.</span></dd></dl>
+
+<dl><dt><a name="IPostService-get_post"><strong>get_post</strong></a>(self, post_id: int) -&gt; Optional[models.Post]</dt><dd><span class="code">One&nbsp;post,&nbsp;or&nbsp;None.</span></dd></dl>
+
+<dl><dt><a name="IPostService-list_posts"><strong>list_posts</strong></a>(self, q: str = '', type: Optional[models.PostType] = None, category: str = '', building: str = '', oldest_first: bool = False) -&gt; list[models.Post]</dt><dd><span class="code">Open&nbsp;posts&nbsp;for&nbsp;the&nbsp;campus&nbsp;board,&nbsp;filtered&nbsp;and&nbsp;sorted.</span></dd></dl>
+
+<dl><dt><a name="IPostService-set_status"><strong>set_status</strong></a>(self, post_id: int, user: models.User, status: models.PostStatus) -&gt; models.Post</dt><dd><span class="code">markResolved()&nbsp;/&nbsp;reopen.&nbsp;Only&nbsp;the&nbsp;author&nbsp;may&nbsp;do&nbsp;this.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>__abstractmethods__</strong> = frozenset({'create_post', 'delete_post', 'get_post', 'list_posts', 'set_status'})</dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="ServiceError">class <strong>ServiceError</strong></a>(<a href="builtins.html#Exception">builtins.Exception</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#ServiceError">ServiceError</a>(message,&nbsp;status=400,&nbsp;code=None)<br>
+&nbsp;<br>
+<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="services.interfaces.html#ServiceError">ServiceError</a></dd>
+<dd><a href="builtins.html#Exception">builtins.Exception</a></dd>
+<dd><a href="builtins.html#BaseException">builtins.BaseException</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="ServiceError-__init__"><strong>__init__</strong></a>(self, message, status=400, code=None)</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+<hr>
+Static methods inherited from <a href="builtins.html#Exception">builtins.Exception</a>:<br>
+<dl><dt><a name="ServiceError-__new__"><strong>__new__</strong></a>(*args, **kwargs)<span class="grey"><span class="heading-text"> class method of <a href="builtins.html#Exception">builtins.Exception</a></span></span></dt><dd><span class="code">Create&nbsp;and&nbsp;return&nbsp;a&nbsp;new&nbsp;object.&nbsp;&nbsp;See&nbsp;help(type)&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<hr>
+Methods inherited from <a href="builtins.html#BaseException">builtins.BaseException</a>:<br>
+<dl><dt><a name="ServiceError-__getattribute__"><strong>__getattribute__</strong></a>(self, name, /)</dt><dd><span class="code">Return&nbsp;getattr(self,&nbsp;name).</span></dd></dl>
+
+<dl><dt><a name="ServiceError-__reduce__"><strong>__reduce__</strong></a>(...)</dt><dd><span class="code">Helper&nbsp;for&nbsp;pickle.</span></dd></dl>
+
+<dl><dt><a name="ServiceError-__repr__"><strong>__repr__</strong></a>(self, /)</dt><dd><span class="code">Return&nbsp;repr(self).</span></dd></dl>
+
+<dl><dt><a name="ServiceError-__setstate__"><strong>__setstate__</strong></a>(...)</dt></dl>
+
+<dl><dt><a name="ServiceError-__str__"><strong>__str__</strong></a>(self, /)</dt><dd><span class="code">Return&nbsp;str(self).</span></dd></dl>
+
+<dl><dt><a name="ServiceError-add_note"><strong>add_note</strong></a>(...)</dt><dd><span class="code"><a href="builtins.html#Exception">Exception</a>.<a href="#ServiceError-add_note">add_note</a>(note)&nbsp;--<br>
+add&nbsp;a&nbsp;note&nbsp;to&nbsp;the&nbsp;exception</span></dd></dl>
+
+<dl><dt><a name="ServiceError-with_traceback"><strong>with_traceback</strong></a>(...)</dt><dd><span class="code"><a href="builtins.html#Exception">Exception</a>.<a href="#ServiceError-with_traceback">with_traceback</a>(tb)&nbsp;--<br>
+set&nbsp;self.<strong>__traceback__</strong>&nbsp;to&nbsp;tb&nbsp;and&nbsp;return&nbsp;self.</span></dd></dl>
+
+<hr>
+Data descriptors inherited from <a href="builtins.html#BaseException">builtins.BaseException</a>:<br>
+<dl><dt><strong>__cause__</strong></dt>
+<dd><span class="code">exception&nbsp;cause</span></dd>
+</dl>
+<dl><dt><strong>__context__</strong></dt>
+<dd><span class="code">exception&nbsp;context</span></dd>
+</dl>
+<dl><dt><strong>__dict__</strong></dt>
+</dl>
+<dl><dt><strong>__suppress_context__</strong></dt>
+</dl>
+<dl><dt><strong>__traceback__</strong></dt>
+</dl>
+<dl><dt><strong>args</strong></dt>
+</dl>
+</td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>Optional</strong> = typing.Optional</td></tr></table>
+</body></html>

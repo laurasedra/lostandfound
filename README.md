@@ -55,8 +55,9 @@ requirements.txt --> dependencies
 ## 3) Install MySQL (once)
 
 The app stores everything in a MySQL database. Any of these work:
+
 - **MySQL Community Server** + **MySQL Workbench** (https://dev.mysql.com/downloads/)
-- **XAMPP** (click *Start* next to MySQL; its root password is empty by default)
+- **XAMPP** (click _Start_ next to MySQL; its root password is empty by default)
 - Mac with Homebrew: `brew install mysql` then `brew services start mysql`
 
 Remember the root password you pick. You don't need to make the database or tables yourself:
@@ -69,6 +70,7 @@ all of these go in the VSCode terminal, inside the `lostandfound` folder.
 **first time only:** make the virtual environment and install everything
 
 Mac:
+
 ```
 python3 -m venv .venv
 source .venv/bin/activate
@@ -76,6 +78,7 @@ pip install -r requirements.txt
 ```
 
 Windows:
+
 ```
 python -m venv .venv
 .venv\Scripts\activate
@@ -85,6 +88,7 @@ pip install -r requirements.txt
 **every time after that:** turn on the venv, tell the app your MySQL password, and start it
 
 Mac:
+
 ```
 source .venv/bin/activate
 export MYSQL_PASSWORD='your-mysql-password'
@@ -92,6 +96,7 @@ flask --app app run --debug
 ```
 
 Windows (PowerShell):
+
 ```
 .venv\Scripts\activate
 $env:MYSQL_PASSWORD="your-mysql-password"
@@ -108,9 +113,11 @@ printed in the terminal where flask is running. look for the line that says `EMA
 
 **make yourself a moderator** (sign up first, then in a second terminal with the venv on and the
 MySQL password set):
+
 ```
 flask --app app make-moderator your_username
 ```
+
 then refresh the site. a **Moderation** link shows up in the header.
 
 you should see `(.venv)` at the start of the terminal line once it's on.
@@ -137,3 +144,12 @@ use `flask --app app run --debug --port 5001` and go to http://127.0.0.1:5001 in
 this is my first time using Flask so i will update with any other notes as i learn more
 
 -laura
+
+code documentation command line for pydoc. running it locally will show your file path in the html.
+a services.html file and models.html file will be created
+
+```
+python -m pydoc -w models services.interfaces
+```
+
+-eric

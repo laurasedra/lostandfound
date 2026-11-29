@@ -1,4 +1,4 @@
-"""The entity classes from the class diagram (section 5.3.1), plus the enumerations.
+"""The entity classes from the class diagram (section 5.3.1 of the analysis document and figure 4-1, section 4.2 of the design document), plus the enumerations.
 
 Each class mirrors one database table. `from_row` builds an object from a row that
 db.query() returned, and `to_dict` turns it into what the browser receives as JSON.
