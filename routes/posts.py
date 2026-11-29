@@ -44,7 +44,7 @@ def create():
 
 
 @bp.post('/<int:post_id>/report')
-@login_required
+@verified_required
 def report(post_id):
     """Body: {"reason": "...", "evidence": "..."}"""
     data = request.get_json(silent=True) or {}
