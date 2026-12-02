@@ -15,7 +15,7 @@ Open Docker Desktop and wait until it says it's running.
 Open a terminal and run:
 
 ```
-git clone <repo URL>
+git clone <https://github.com/laurasedra/lostandfound>
 cd lostandfound
 ```
 
