@@ -1,4 +1,4 @@
-"""/api/register, /api/login, /api/logout, /api/me, /api/verify"""
+"""/api/register, /api/login, /api/logout, /api/me, /api/verify, /api/password (forgot password)"""
 from flask import Blueprint, jsonify, request, session
 
 from routes.common import current_user, login_required
@@ -53,3 +53,19 @@ def verify():
 def resend_code():
     auth.send_verification_code(current_user())
     return jsonify(ok=True)
+
+
+@bp.post('/password/forgot')
+def forgot_password():
+    """Body: {"email": "..."}. Always says ok, whether or not the email has an account."""
+    auth.request_password_reset((request.get_json(silent=True) or {}).get('email', ''))
+    return jsonify(ok=True)
+
+
+@bp.post('/password/reset')
+def reset_password():
+    """Body: {"email", "code", "password"}. Sets the new password and signs them in."""
+    data = request.get_json(silent=True) or {}
+    user = auth.reset_password(data.get('email', ''), data.get('code', ''), data.get('password', ''))
+    _sign_in(user)
+    return jsonify(user.to_dict())

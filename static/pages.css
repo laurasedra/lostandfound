@@ -1502,3 +1502,12 @@ a.bell-item:hover {
         grid-template-columns: 1fr;
     }
 }
+/* Forgot password */
+.form-hint a {
+    color: var(--green);
+    font-weight: 600;
+}
+
+.auth-panel [hidden] {
+    display: none;
+}

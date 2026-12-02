@@ -73,6 +73,11 @@ def sign_up():
     return render_template('sign-up.html')
 
 
+@bp.get('/forgot-password')
+def forgot_password():
+    return render_template('forgot-password.html')
+
+
 @bp.get('/verify')
 def verify():
     me = current_user()

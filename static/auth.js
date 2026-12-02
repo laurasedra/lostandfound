@@ -72,3 +72,56 @@ if ($('verifyForm')) {
         $('formError').textContent = response.ok ? 'New code sent. Check your email.' : (data.error || 'Something went wrong.');
     });
 }
+// Forgot password: step 1 sends a code to the email, step 2 sets the new password.
+if ($('forgotForm')) {
+    async function sendResetCode(email) {
+        const response = await fetch('/api/password/forgot', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email }),
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data.error || 'Something went wrong.');
+    }
+
+    $('forgotForm').addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const button = $('forgotForm').querySelector('button[type="submit"]');
+        button.disabled = true;
+        $('formError').textContent = '';
+        try {
+            await sendResetCode($('email').value.trim());
+            $('sentTo').textContent = $('email').value.trim();
+            $('forgotStep').hidden = true;
+            $('resetStep').hidden = false;
+            $('code').focus();
+        } catch (error) {
+            $('formError').textContent = error.message;
+            button.disabled = false;
+        }
+    });
+
+    $('resetForm').addEventListener('submit', (event) => {
+        event.preventDefault();
+        if ($('password').value !== $('confirmPassword').value) {
+            $('formError').textContent = 'The two passwords don’t match.';
+            return;
+        }
+        submit($('resetForm'), '/api/password/reset', {
+            email: $('email').value.trim(),
+            code: $('code').value.trim(),
+            password: $('password').value,
+        });
+    });
+
+    $('resendReset').addEventListener('click', async () => {
+        $('formError').textContent = '';
+        try {
+            await sendResetCode($('email').value.trim());
+            $('formError').textContent = 'New code sent. Check your email.';
+        } catch (error) {
+            $('formError').textContent = error.message;
+        }
+    });
+}

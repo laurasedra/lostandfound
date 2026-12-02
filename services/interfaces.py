@@ -49,6 +49,15 @@ class IAuthService(ABC):
     def verify_email(self, user: User, code: str) -> User:
         """verifyEmail() step 2: check the code and mark the account verified."""
 
+    @abstractmethod
+    def request_password_reset(self, email: str) -> None:
+        """resetPassword() step 1: email a 6-digit reset code. Does nothing (and says nothing)
+        if no account has that email, so the form can't be used to find out who's signed up."""
+
+    @abstractmethod
+    def reset_password(self, email: str, code: str, new_password: str) -> User:
+        """resetPassword() step 2: check the code and set the new password."""
+
 
 class INotificationService(ABC):
     @abstractmethod

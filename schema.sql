@@ -110,6 +110,16 @@ CREATE TABLE IF NOT EXISTS notifications (
     INDEX idx_notifications_user (user_id, is_read)
 );
 
+-- "Forgot password?" codes. One row per user at most; deleted once the password is reset.
+-- A new table (instead of new columns on users) so existing databases pick it up without a reset.
+CREATE TABLE IF NOT EXISTS password_resets (
+    user_id     INT          PRIMARY KEY,
+    code_hash   VARCHAR(255) NOT NULL,                 -- the 6-digit code we emailed, hashed
+    sent_at     DATETIME     NOT NULL,
+    attempts    INT          NOT NULL DEFAULT 0,       -- wrong codes entered for this code
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
 -- ============================================================================
 -- Seed data adapted from the Database/ folder.
 -- Added only; no existing CREATE TABLE statements were changed or removed.

@@ -110,3 +110,53 @@ class AuthService(IAuthService):
         execute('UPDATE users SET is_verified = TRUE, verify_code_hash = NULL, verify_attempts = 0 WHERE id = %s',
                 (user.id,))
         return self.get_user(user.id)
+
+    # ---------- Forgot password ----------
+
+    def request_password_reset(self, email):
+        email = str(email).strip().lower()
+        row = query('SELECT * FROM users WHERE email = %s', (email,), one=True)
+        if not row:
+            return  # same answer as a real account, so nobody can check who has signed up
+        user = User.from_row(row)
+        if user.is_banned:
+            return
+
+        last = query('SELECT sent_at FROM password_resets WHERE user_id = %s', (user.id,), one=True)
+        if last and datetime.now() - last['sent_at'] < timedelta(seconds=RESEND_SECONDS):
+            raise ServiceError('We just sent a code. Wait a minute before asking for another.', 429)
+
+        code = f'{secrets.randbelow(1_000_000):06d}'
+        execute('DELETE FROM password_resets WHERE user_id = %s', (user.id,))
+        execute('INSERT INTO password_resets (user_id, code_hash, sent_at) VALUES (%s, %s, %s)',
+                (user.id, generate_password_hash(code), datetime.now()))
+        send_email(user.email, 'Reset your Old Westbury lost & found password',
+                   f'Hi @{user.username},\n\nYour password reset code is {code}\n\n'
+                   f'It works for {CODE_MINUTES} minutes. If you didn\'t ask to reset your password, '
+                   f'you can ignore this email. Your password won\'t change.')
+
+    def reset_password(self, email, code, new_password):
+        email = str(email).strip().lower()
+        new_password = str(new_password)
+        if len(new_password) < 8:
+            raise ServiceError('Passwords need at least 8 characters.')
+
+        expired = ServiceError('That code has expired. Send yourself a new one.', 400, code='code_expired')
+        row = query('SELECT * FROM users WHERE email = %s', (email,), one=True)
+        reset = row and query('SELECT * FROM password_resets WHERE user_id = %s', (row['id'],), one=True)
+        if not reset:
+            raise expired
+        if (datetime.now() - reset['sent_at'] > timedelta(minutes=CODE_MINUTES)
+                or reset['attempts'] >= MAX_CODE_ATTEMPTS):
+            execute('DELETE FROM password_resets WHERE user_id = %s', (row['id'],))
+            raise expired
+
+        if not check_password_hash(reset['code_hash'], str(code).strip()):
+            execute('UPDATE password_resets SET attempts = attempts + 1 WHERE user_id = %s', (row['id'],))
+            raise ServiceError("That code doesn't match. Check the email and try again.")
+
+        # The code proves they own the email, so this also confirms it and clears any lockout.
+        execute('UPDATE users SET password_hash = %s, failed_logins = 0, locked_until = NULL, is_verified = TRUE '
+                'WHERE id = %s', (generate_password_hash(new_password), row['id']))
+        execute('DELETE FROM password_resets WHERE user_id = %s', (row['id'],))
+        return self.get_user(row['id'])
