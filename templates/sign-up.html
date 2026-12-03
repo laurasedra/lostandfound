@@ -1,60 +1,95 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f7f6ee">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f6ee" />
     <title>Sign up | SUNY Old Westbury</title>
-    <link rel="stylesheet" href="/static/stylesheet.css">
-    <link rel="stylesheet" href="/static/pages.css">
-</head>
-<body>
-    
+    <link rel="stylesheet" href="/static/stylesheet.css" />
+    <link rel="stylesheet" href="/static/pages.css" />
+    {% include "_favicon.html" %}
+  </head>
+  <body>
     {% include '_header.html' %}
 
     <main class="auth">
-        <section class="auth-intro">
-            <p class="eyebrow">Our campus. Our community.</p>
-            <h1>A little help finding your way back.</h1>
-            <p>Left it on campus? Found it on your way to class? Help reconnect our community with the things that matter.</p>
-            <figure class="hero-image auth-image">
-                <img src="/static/assets/campus-building.jpg" alt="New Academic Building on campus">
-                <figcaption>Less searching. More reconnecting.</figcaption>
-            </figure>
-        </section>
+      <section class="auth-intro">
+        <p class="eyebrow">Our campus. Our community.</p>
+        <h1>A little help finding your way back.</h1>
+        <p>
+          Left it on campus? Found it on your way to class? Help reconnect our
+          community with the things that matter.
+        </p>
+        <figure class="hero-image auth-image">
+          <img
+            src="/static/assets/campus-building.jpg"
+            alt="New Academic Building on campus"
+          />
+          <figcaption>Less searching. More reconnecting.</figcaption>
+        </figure>
+      </section>
 
-        <section class="auth-panel">
-            <p class="eyebrow">Join the campus community</p>
-            <h2>Create your Old Westbury account</h2>
-            <p class="auth-lead">Use your @oldwestbury.edu email. Other people only see your username.</p>
+      <section class="auth-panel">
+        <p class="eyebrow">Join the campus community</p>
+        <h2>Create your Old Westbury account</h2>
+        <p class="auth-lead">
+          Use your @oldwestbury.edu email. Other people only see your username.
+        </p>
 
-            <form class="form" id="signUpForm">
-                <label for="email">Campus email</label>
-                <input type="email" id="email" name="email" placeholder="name@oldwestbury.edu"
-                       autocomplete="email" required>
+        <form class="form" id="signUpForm">
+          <label for="email">Campus email</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="name@oldwestbury.edu"
+            autocomplete="email"
+            required
+          />
 
-                <label for="username">Username</label>
-                <input type="text" id="username" name="username" placeholder="campuswanderer"
-                       minlength="3" maxlength="30" pattern="@?[A-Za-z0-9_.]{3,30}"
-                       autocomplete="username" required>
-                <p class="form-hint">3–30 letters, numbers, dots or underscores.</p>
+          <label for="username">Username</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            placeholder="campuswanderer"
+            minlength="3"
+            maxlength="30"
+            pattern="@?[A-Za-z0-9_.]{3,30}"
+            autocomplete="username"
+            required
+          />
+          <p class="form-hint">3–30 letters, numbers, dots or underscores.</p>
 
-                <label for="password">Password</label>
-                <input type="password" id="password" name="password" placeholder="At least 8 characters"
-                       minlength="8" autocomplete="new-password" required>
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="At least 8 characters"
+            minlength="8"
+            autocomplete="new-password"
+            required
+          />
 
-                <button class="button button-primary form-submit" type="submit">Create account</button>
-                <p class="form-error" id="formError" role="status"></p>
-            </form>
+          <button class="button button-primary form-submit" type="submit">
+            Create account
+          </button>
+          <p class="form-error" id="formError" role="status"></p>
+        </form>
 
-            <p class="form-hint">By continuing, you confirm you're using an @oldwestbury.edu email address.</p>
-            <p class="auth-switch">Already have an account? <a href="/sign-in">Sign in</a></p>
-        </section>
+        <p class="form-hint">
+          By continuing, you confirm you're using an @oldwestbury.edu email
+          address.
+        </p>
+        <p class="auth-switch">
+          Already have an account? <a href="/sign-in">Sign in</a>
+        </p>
+      </section>
     </main>
 
     {% include '_footer.html' %}
 
     <script src="/static/auth.js"></script>
-
-</body>
+  </body>
 </html>

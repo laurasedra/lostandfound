@@ -247,4 +247,22 @@ a services.html file and models.html file will be created
 python -m pydoc -w models services.interfaces
 ```
 
+\*\*updated for seeds
+clear previous db
+
+the schema.sql only creates tables now
+to fill the db with sample accounts, posts , etc run:
+
+```bash
+flask --app app seed
+```
+
+this only works in an empty db
+
+```bash
+flask --app app seed --reset
+```
+
+command for seeds
+
 -eric

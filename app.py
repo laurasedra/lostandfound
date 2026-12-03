@@ -11,12 +11,12 @@ Where things live:
   schema.sql          the tables
 """
 import os
-
 import click
 import pymysql
 from flask import Flask, jsonify
 
 import db
+import seed
 from routes import auth, messages, moderation, notifications, pages, posts
 from services.interfaces import ServiceError
 
@@ -82,6 +82,8 @@ def create_app():
         finally:
             conn.close()
         click.echo(f'@{username} is now a moderator.' if changed else f'No account called @{username}.')
+
+    seed.register(app)    
 
     try:
         db.init_db()

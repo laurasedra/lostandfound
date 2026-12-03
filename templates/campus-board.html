@@ -1,76 +1,127 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="theme-color" content="#f7f6ee">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="theme-color" content="#f7f6ee" />
     <title>Campus Board | SUNY Old Westbury</title>
-    <link rel="stylesheet" href="/static/stylesheet.css">
-    <link rel="stylesheet" href="/static/pages.css">
-</head>
-<body>
+    <link rel="stylesheet" href="/static/stylesheet.css" />
+    <link rel="stylesheet" href="/static/pages.css" />
+    {% include "_favicon.html" %}
+  </head>
+  <body>
     {% include '_header.html' %}
-    
+
     <section class="board" id="board" aria-labelledby="board-title">
-        <div class="section-heading">
-            <p class="eyebrow">The campus board</p>
-            <h2 id="board-title">Your next place to look.</h2>
-            <p>Search the board before you retrace your steps.</p>
-        </div>
+      <div class="section-heading">
+        <p class="eyebrow">The campus board</p>
+        <h2 id="board-title">Your next place to look.</h2>
+        <p>Search the board before you retrace your steps.</p>
+      </div>
 
-        <form class="search-controls" role="search" id="boardSearch">
-            <label class="search-box">
-                <img src="/static/assets/search.svg" alt="">
-                <input type="search" name="q" id="searchInput"
-                       placeholder="Try “headphones”, “green bottle” or a keyword" aria-label="Search campus listings">
-                <button class="button button-primary search-button" type="submit">Search</button>
-            </label>
-            <label class="location-filter">
-                <span class="visually-hidden">Filter by campus location</span>
-                <select name="building" id="buildingFilter">
-                    <option value="">All campus locations</option>
-                    {% for building in buildings %}
-                    <option>{{ building }}</option>
-                    {% endfor %}
-                </select>
-                <img src="/static/assets/chevron-down.svg" alt="">
-            </label>
-        </form>
-
-        <div class="category-filters" id="categoryFilters" aria-label="Filter by category">
-            <button class="category-chip is-selected" type="button" aria-pressed="true" data-category="">All categories</button>
-            {% for category in categories %}
-            <button class="category-chip" type="button" aria-pressed="false" data-category="{{ category }}">{{ category }}</button>
+      <form class="search-controls" role="search" id="boardSearch">
+        <label class="search-box">
+          <img src="/static/assets/search.svg" alt="" />
+          <input
+            type="search"
+            name="q"
+            id="searchInput"
+            placeholder="Try “headphones”, “green bottle” or a keyword"
+            aria-label="Search campus listings"
+          />
+          <button class="button button-primary search-button" type="submit">
+            Search
+          </button>
+        </label>
+        <label class="location-filter">
+          <span class="visually-hidden">Filter by campus location</span>
+          <select name="building" id="buildingFilter">
+            <option value="">All campus locations</option>
+            {% for building in buildings %}
+            <option>{{ building }}</option>
             {% endfor %}
+          </select>
+          <img src="/static/assets/chevron-down.svg" alt="" />
+        </label>
+      </form>
+
+      <div
+        class="category-filters"
+        id="categoryFilters"
+        aria-label="Filter by category"
+      >
+        <button
+          class="category-chip is-selected"
+          type="button"
+          aria-pressed="true"
+          data-category=""
+        >
+          All categories
+        </button>
+        {% for category in categories %}
+        <button
+          class="category-chip"
+          type="button"
+          aria-pressed="false"
+          data-category="{{ category }}"
+        >
+          {{ category }}
+        </button>
+        {% endfor %}
+      </div>
+
+      <div class="listings">
+        <div class="results-toolbar">
+          <div
+            class="status-tabs"
+            id="statusTabs"
+            aria-label="Filter listings by status"
+          >
+            <button
+              class="status-tab is-active"
+              type="button"
+              aria-pressed="true"
+              data-type=""
+            >
+              All items
+            </button>
+            <button
+              class="status-tab"
+              type="button"
+              aria-pressed="false"
+              data-type="Found"
+            >
+              Found
+            </button>
+            <button
+              class="status-tab"
+              type="button"
+              aria-pressed="false"
+              data-type="Lost"
+            >
+              Lost
+            </button>
+          </div>
+          <label class="sort-filter">
+            <span class="visually-hidden">Sort listings</span>
+            <select name="sort" id="sortFilter">
+              <option value="newest">Newest</option>
+              <option value="oldest">Oldest</option>
+            </select>
+            <img src="/static/assets/arrow-down.svg" alt="" />
+          </label>
         </div>
 
-        <div class="listings">
-            <div class="results-toolbar">
-                <div class="status-tabs" id="statusTabs" aria-label="Filter listings by status">
-                    <button class="status-tab is-active" type="button" aria-pressed="true" data-type="">All items</button>
-                    <button class="status-tab" type="button" aria-pressed="false" data-type="Found">Found</button>
-                    <button class="status-tab" type="button" aria-pressed="false" data-type="Lost">Lost</button>
-                </div>
-                <label class="sort-filter">
-                    <span class="visually-hidden">Sort listings</span>
-                    <select name="sort" id="sortFilter">
-                        <option value="newest">Newest</option>
-                        <option value="oldest">Oldest</option>
-                    </select>
-                    <img src="/static/assets/arrow-down.svg" alt="">
-                </label>
-            </div>
+        <p class="example-notice" id="boardNotice" role="status">
+          <img src="/static/assets/info.svg" alt="" />
+          <span id="boardNoticeText">Loading items…</span>
+        </p>
 
-            <p class="example-notice" id="boardNotice" role="status">
-                <img src="/static/assets/info.svg" alt="">
-                <span id="boardNoticeText">Loading items…</span>
-            </p>
-
-            <!-- Filled in by board.js from GET /api/posts. Each card uses the same markup as the original design. -->
-            <div class="item-grid" id="itemGrid"></div>
-        </div>
+        <!-- Filled in by board.js from GET /api/posts. Each card uses the same markup as the original design. -->
+        <div class="item-grid" id="itemGrid"></div>
+      </div>
     </section>
     {% include '_footer.html' %}
 
     <script src="/static/board.js"></script>
-</body>
+  </body>
 </html>
