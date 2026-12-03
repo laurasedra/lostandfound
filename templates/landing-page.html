@@ -1,90 +1,115 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f7f6ee">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f6ee" />
     <title>Campus Lost & Found | SUNY Old Westbury</title>
-    <link rel="stylesheet" href="/static/stylesheet.css">
-</head>
-<body>
+    <link rel="stylesheet" href="/static/stylesheet.css" />
+    {% include "_favicon.html" %}
+  </head>
+  <body>
     {% include '_header.html' %}
 
     <main id="top">
-        <section class="hero" aria-labelledby="hero-title">
-            <div class="hero-copy">
-                <h1 id="hero-title">Lost something? Let’s find it.</h1>
-                <p class="hero-description">Left it on campus? Found it on your way to class? Help reconnect our community with the things that matter.</p>
-                <div class="hero-actions">
-                    <a class="button button-primary" href="/report?type=Lost">
-                        <img src="/static/assets/search-light.svg" alt="">
-                        Report lost item
-                    </a>
-                    <a class="button button-outline" href="/report?type=Found">
-                        <img src="/static/assets/plus-green.svg" alt="">
-                        Report found item
-                    </a>
-                </div>
-                <p class="community-note">
-                    <img src="/static/assets/heart-handshake.svg" alt="">
-                    Small acts. A more connected campus.
-                </p>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <h1 id="hero-title">Lost something? Let’s find it.</h1>
+          <p class="hero-description">
+            Left it on campus? Found it on your way to class? Help reconnect our
+            community with the things that matter.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="/report?type=Lost">
+              <img src="/static/assets/search-light.svg" alt="" />
+              Report lost item
+            </a>
+            <a class="button button-outline" href="/report?type=Found">
+              <img src="/static/assets/plus-green.svg" alt="" />
+              Report found item
+            </a>
+          </div>
+          <p class="community-note">
+            <img src="/static/assets/heart-handshake.svg" alt="" />
+            Small acts. A more connected campus.
+          </p>
+        </div>
+        <figure class="hero-image">
+          <picture>
+            <source
+              media="(max-width: 700px)"
+              srcset="/static/assets/campus-building.jpg"
+            />
+            <img
+              src="/static/assets/nab-woodland.jpeg"
+              alt="NAB on the woodland side"
+            />
+          </picture>
+          <figcaption>
+            <img src="/static/assets/undo.svg" alt="" />
+            Less searching. More finding.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section
+        class="guidance"
+        id="how-it-works"
+        aria-labelledby="guidance-title"
+      >
+        <div class="section-heading">
+          <p class="eyebrow">A little care goes a long way</p>
+          <h2 id="guidance-title">Looks like yours? Start here.</h2>
+          <p>A few good habits for a safer reunion.</p>
+        </div>
+
+        <ol class="claiming-steps">
+          <li>
+            <span class="step-number">01</span>
+            <div>
+              <h3>Spot a possible match</h3>
+              <p>
+                Compare the item, date and campus location. A similar photo is a
+                starting point, not proof of ownership.
+              </p>
             </div>
-            <figure class="hero-image">
-                <picture>
-                    <source media="(max-width: 700px)" srcset="/static/assets/campus-building.jpg">
-                    <img src="/static/assets/nab-woodland.jpeg" alt="NAB on the woodland side">
-                </picture>
-                <figcaption>
-                    <img src="/static/assets/undo.svg" alt="">
-                    Less searching. More finding.
-                </figcaption>
-            </figure>
-        </section>
-
-
-
-        <section class="guidance" id="how-it-works" aria-labelledby="guidance-title">
-            <div class="section-heading">
-                <p class="eyebrow">A little care goes a long way</p>
-                <h2 id="guidance-title">Looks like yours? Start here.</h2>
-                <p>A few good habits for a safer reunion.</p>
+          </li>
+          <li>
+            <span class="step-number">02</span>
+            <div>
+              <h3>Keep a detail to yourself</h3>
+              <p>
+                When requesting a claim, describe a unique mark or what’s
+                inside. Don’t post that proof on the public board.
+              </p>
             </div>
+          </li>
+          <li>
+            <span class="step-number">03</span>
+            <div>
+              <h3>Plan a safe handoff</h3>
+              <p>
+                Confirm ownership before returning an item. Choose a staffed,
+                public campus space and never send payment.
+              </p>
+            </div>
+          </li>
+        </ol>
 
-            <ol class="claiming-steps">
-                <li>
-                    <span class="step-number">01</span>
-                    <div>
-                        <h3>Spot a possible match</h3>
-                        <p>Compare the item, date and campus location. A similar photo is a starting point, not proof of ownership.</p>
-                    </div>
-                </li>
-                <li>
-                    <span class="step-number">02</span>
-                    <div>
-                        <h3>Keep a detail to yourself</h3>
-                        <p>When requesting a claim, describe a unique mark or what’s inside. Don’t post that proof on the public board.</p>
-                    </div>
-                </li>
-                <li>
-                    <span class="step-number">03</span>
-                    <div>
-                        <h3>Plan a safe handoff</h3>
-                        <p>Confirm ownership before returning an item. Choose a staffed, public campus space and never send payment.</p>
-                    </div>
-                </li>
-            </ol>
-
-            <aside class="privacy-reminder">
-                <img src="/static/assets/shield-check.svg" alt="">
-                <div>
-                    <h3>Your belongings matter. Your privacy does, too.</h3>
-                    <p>Keep phone numbers, personal email addresses and student ID details off public listings. Never share passwords or verification codes.</p>
-                </div>
-            </aside>
-        </section>
+        <aside class="privacy-reminder">
+          <img src="/static/assets/shield-check.svg" alt="" />
+          <div>
+            <h3>Your belongings matter. Your privacy does, too.</h3>
+            <p>
+              Keep phone numbers, personal email addresses and student ID
+              details off public listings. Never share passwords or verification
+              codes.
+            </p>
+          </div>
+        </aside>
+      </section>
     </main>
 
     {% include '_footer.html' %}
-</body>
+  </body>
 </html>

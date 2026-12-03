@@ -1,52 +1,80 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f7f6ee">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f6ee" />
     <title>Sign in | SUNY Old Westbury</title>
-    <link rel="stylesheet" href="/static/stylesheet.css">
-    <link rel="stylesheet" href="/static/pages.css">
-</head>
-<body>
+    <link rel="stylesheet" href="/static/stylesheet.css" />
+    <link rel="stylesheet" href="/static/pages.css" />
+    {% include "_favicon.html" %}
+  </head>
+  <body>
     {% include '_header.html' %}
 
     <main class="auth">
-        <section class="auth-intro">
-            <p class="eyebrow">Our campus. Our community.</p>
-            <h1>A little help finding your way back.</h1>
-            <p>Left it on campus? Found it on your way to class? Help reconnect our community with the things that matter.</p>
-            <figure class="hero-image auth-image">
-                <img src="/static/assets/campus-building.jpg" alt="New Academic Building on campus">
-                <figcaption>Less searching. More reconnecting.</figcaption>
-            </figure>
-        </section>
+      <section class="auth-intro">
+        <p class="eyebrow">Our campus. Our community.</p>
+        <h1>A little help finding your way back.</h1>
+        <p>
+          Left it on campus? Found it on your way to class? Help reconnect our
+          community with the things that matter.
+        </p>
+        <figure class="hero-image auth-image">
+          <img
+            src="/static/assets/campus-building.jpg"
+            alt="New Academic Building on campus"
+          />
+          <figcaption>Less searching. More reconnecting.</figcaption>
+        </figure>
+      </section>
 
-        <section class="auth-panel">
-            <p class="eyebrow">Welcome back</p>
-            <h2>Sign in to your campus account</h2>
-            <p class="auth-lead">An @oldwestbury.edu email is required to sign in.</p>
+      <section class="auth-panel">
+        <p class="eyebrow">Welcome back</p>
+        <h2>Sign in to your campus account</h2>
+        <p class="auth-lead">
+          An @oldwestbury.edu email is required to sign in.
+        </p>
 
-            <form class="form" id="signInForm">
-                <label for="email">Campus email</label>
-                <input type="email" id="email" name="email" placeholder="name@oldwestbury.edu"
-                       autocomplete="email" required>
+        <form class="form" id="signInForm">
+          <label for="email">Campus email</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="name@oldwestbury.edu"
+            autocomplete="email"
+            required
+          />
 
-                <label for="password">Password</label>
-                <input type="password" id="password" name="password" placeholder="Your password"
-                       autocomplete="current-password" required>
-                <p class="form-hint"><a href="/forgot-password">Forgot your password?</a></p>
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Your password"
+            autocomplete="current-password"
+            required
+          />
+          <p class="form-hint">
+            <a href="/forgot-password">Forgot your password?</a>
+          </p>
 
-                <button class="button button-primary form-submit" type="submit">Sign in</button>
-                <p class="form-error" id="formError" role="status"></p>
-            </form>
+          <button class="button button-primary form-submit" type="submit">
+            Sign in
+          </button>
+          <p class="form-error" id="formError" role="status"></p>
+        </form>
 
-            <p class="auth-switch">New to campus lost &amp; found? <a href="/sign-up">Create an account</a></p>
-        </section>
+        <p class="auth-switch">
+          New to campus lost &amp; found?
+          <a href="/sign-up">Create an account</a>
+        </p>
+      </section>
     </main>
 
     {% include '_footer.html' %}
 
     <script src="/static/auth.js"></script>
-</body>
+  </body>
 </html>

@@ -1,47 +1,73 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f7f6ee">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f6ee" />
     <title>Confirm your email | SUNY Old Westbury</title>
-    <link rel="stylesheet" href="/static/stylesheet.css">
-    <link rel="stylesheet" href="/static/pages.css">
-</head>
-<body>
+    <link rel="stylesheet" href="/static/stylesheet.css" />
+    <link rel="stylesheet" href="/static/pages.css" />
+    {% include "_favicon.html" %}
+  </head>
+  <body>
     {% include '_header.html' %}
 
     <main class="auth auth-single">
-        <section class="auth-panel">
-            {% if me.is_verified %}
-            <p class="eyebrow">All set</p>
-            <h2>Your campus email is confirmed.</h2>
-            <p class="auth-lead">You can post items and message people on the board.</p>
-            <a class="button button-primary form-submit" href="/board">Go to the campus board</a>
-            {% else %}
-            <p class="eyebrow">One more step</p>
-            <h2>Check your campus email</h2>
-            <p class="auth-lead">We sent a 6-digit code to <strong>{{ me.email }}</strong>.
-                Enter it below to start posting and messaging.</p>
+      <section class="auth-panel">
+        {% if me.is_verified %}
+        <p class="eyebrow">All set</p>
+        <h2>Your campus email is confirmed.</h2>
+        <p class="auth-lead">
+          You can post items and message people on the board.
+        </p>
+        <a class="button button-primary form-submit" href="/board"
+          >Go to the campus board</a
+        >
+        {% else %}
+        <p class="eyebrow">One more step</p>
+        <h2>Check your campus email</h2>
+        <p class="auth-lead">
+          We sent a 6-digit code to <strong>{{ me.email }}</strong>. Enter it
+          below to start posting and messaging.
+        </p>
 
-            <form class="form" id="verifyForm">
-                <label for="code">Confirmation code</label>
-                <input type="text" id="code" name="code" class="code-input" inputmode="numeric"
-                       autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="000000" required>
+        <form class="form" id="verifyForm">
+          <label for="code">Confirmation code</label>
+          <input
+            type="text"
+            id="code"
+            name="code"
+            class="code-input"
+            inputmode="numeric"
+            autocomplete="one-time-code"
+            pattern="[0-9]{6}"
+            maxlength="6"
+            placeholder="000000"
+            required
+          />
 
-                <button class="button button-primary form-submit" type="submit">Confirm email</button>
-                <p class="form-error" id="formError" role="status"></p>
-            </form>
+          <button class="button button-primary form-submit" type="submit">
+            Confirm email
+          </button>
+          <p class="form-error" id="formError" role="status"></p>
+        </form>
 
-            <p class="auth-switch">Didn’t get it? <button class="link-button" type="button" id="resendCode">Send a new code</button></p>
-            <p class="form-hint">Codes work for 15 minutes. Running the app on your own computer?
-                The code is printed in the terminal where Flask is running.</p>
-            {% endif %}
-        </section>
+        <p class="auth-switch">
+          Didn’t get it?
+          <button class="link-button" type="button" id="resendCode">
+            Send a new code
+          </button>
+        </p>
+        <p class="form-hint">
+          Codes work for 15 minutes. Running the app on your own computer? The
+          code is printed in the terminal where Flask is running.
+        </p>
+        {% endif %}
+      </section>
     </main>
 
     {% include '_footer.html' %}
 
     <script src="/static/auth.js"></script>
-</body>
+  </body>
 </html>
